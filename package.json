@@ -1,0 +1,166 @@
+{
+  "name": "claude-token-optimizer",
+  "displayName": "Claude Token Optimizer",
+  "description": "Optimizes Claude Code context, tool output, compaction, summaries, and live usage visibility.",
+  "version": "0.3.0",
+  "publisher": "oliviermathieu",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:claudeTokenOptimizer.install",
+    "onCommand:claudeTokenOptimizer.status",
+    "onCommand:claudeTokenOptimizer.uninstall",
+    "onCommand:claudeTokenOptimizer.analyze",
+    "onCommand:claudeTokenOptimizer.buildSummaryCache",
+    "onCommand:claudeTokenOptimizer.clearSummaryCache",
+    "onCommand:claudeTokenOptimizer.toggleLargeReadBypass"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeTokenOptimizer.install",
+        "title": "Claude Token Optimizer: Install / Repair"
+      },
+      {
+        "command": "claudeTokenOptimizer.status",
+        "title": "Claude Token Optimizer: Show Status"
+      },
+      {
+        "command": "claudeTokenOptimizer.uninstall",
+        "title": "Claude Token Optimizer: Uninstall"
+      },
+      {
+        "command": "claudeTokenOptimizer.analyze",
+        "title": "Claude Token Optimizer: Analyze Context"
+      },
+      {
+        "command": "claudeTokenOptimizer.buildSummaryCache",
+        "title": "Claude Token Optimizer: Build / Refresh Summary Cache"
+      },
+      {
+        "command": "claudeTokenOptimizer.clearSummaryCache",
+        "title": "Claude Token Optimizer: Clear Summary Cache"
+      },
+      {
+        "command": "claudeTokenOptimizer.toggleLargeReadBypass",
+        "title": "Claude Token Optimizer: Toggle Full Large-File Reads"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Token Optimizer",
+      "properties": {
+        "claudeTokenOptimizer.autoInstall": {
+          "type": "boolean",
+          "default": true,
+          "description": "Install or repair the Claude Code optimization on extension activation."
+        },
+        "claudeTokenOptimizer.maxReadBytes": {
+          "type": "number",
+          "default": 120000,
+          "minimum": 10000,
+          "description": "Block direct Read calls above this size and ask Claude to inspect the file selectively."
+        },
+        "claudeTokenOptimizer.maxBashOutputLines": {
+          "type": "number",
+          "default": 300,
+          "minimum": 50,
+          "description": "Recommended maximum lines for commands likely to produce large output."
+        },
+        "claudeTokenOptimizer.blockLargeReads": {
+          "type": "boolean",
+          "default": true,
+          "description": "Block direct reads of oversized files."
+        },
+        "claudeTokenOptimizer.guardVerboseCommands": {
+          "type": "boolean",
+          "default": true,
+          "description": "Block obviously unbounded verbose commands and suggest a filtered equivalent."
+        },
+        "claudeTokenOptimizer.analysisLargeFileBytes": {
+          "type": "number",
+          "default": 250000,
+          "minimum": 10000,
+          "description": "Files above this size are reported by Context Analyzer."
+        },
+        "claudeTokenOptimizer.analysisMaxFiles": {
+          "type": "number",
+          "default": 5000,
+          "minimum": 100,
+          "description": "Maximum number of workspace files inspected during one analysis."
+        },
+        "claudeTokenOptimizer.compactBashOutput": {
+          "type": "boolean",
+          "default": true,
+          "description": "Compact successful Bash output before Claude receives it."
+        },
+        "claudeTokenOptimizer.maxCompactedOutputLines": {
+          "type": "number",
+          "default": 220,
+          "minimum": 40,
+          "description": "Maximum lines kept after automatic Bash-output compaction."
+        },
+        "claudeTokenOptimizer.detectRepeatedReads": {
+          "type": "boolean",
+          "default": true,
+          "description": "Warn or block repeated unchanged full-file reads in the same session."
+        },
+        "claudeTokenOptimizer.repeatedReadWindowMinutes": {
+          "type": "number",
+          "default": 30,
+          "minimum": 1,
+          "description": "Time window used for unchanged repeated-read detection."
+        },
+        "claudeTokenOptimizer.summaryCacheEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Use hash-based cached structural summaries for large files."
+        },
+        "claudeTokenOptimizer.autoCompactEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ensure Claude Code native auto-compaction is enabled."
+        },
+        "claudeTokenOptimizer.installStatusLine": {
+          "type": "boolean",
+          "default": true,
+          "description": "Install a Claude Code status line showing live context, token, cost and API-duration data."
+        },
+        "claudeTokenOptimizer.contextWarningPercent": {
+          "type": "number",
+          "default": 75,
+          "minimum": 20,
+          "maximum": 99,
+          "description": "Context percentage at which the status line displays a warning."
+        },
+        "claudeTokenOptimizer.fullReadBypass": {
+          "type": "boolean",
+          "default": false,
+          "description": "Temporarily allow complete reads of large files. Prefer the toggle command."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npm run compile && vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "typescript": "^5.7.2"
+  }
+}
